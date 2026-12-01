@@ -114,8 +114,6 @@ func _spawn_slash(step: int) -> void:
 	# Small ember streaks reinforce the hit without expensive particle systems.
 	for i in range(3):
 		var spark := Polygon2D.new()
-	for i in range(3):
-		var spark := Polygon2D.new()
 		spark.polygon = PackedVector2Array([Vector2(-3, -3), Vector2(13, -7), Vector2(22, 0), Vector2(5, 3)])
 		spark.color = Color(1.0, 0.88, 0.56, 0.8)
 		spark.position = Vector2((28 + i * 19) * facing, -42 + i * 11)
