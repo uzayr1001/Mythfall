@@ -111,6 +111,20 @@ func _spawn_slash(step: int) -> void:
 	slash.position = Vector2(14.0 * facing, -34.0)
 	slash.scale.x = facing
 	add_child(slash)
+	# Small ember streaks reinforce the hit without expensive particle systems.
+	for i in range(3):
+		var spark := Polygon2D.new()
+	for i in range(3):
+		var spark := Polygon2D.new()
+		spark.polygon = PackedVector2Array([Vector2(-3, -3), Vector2(13, -7), Vector2(22, 0), Vector2(5, 3)])
+		spark.color = Color(1.0, 0.88, 0.56, 0.8)
+		spark.position = Vector2((28 + i * 19) * facing, -42 + i * 11)
+		spark.rotation = -0.25 * facing
+		add_child(spark)
+		var spark_tween := create_tween()
+		spark_tween.tween_property(spark, "position:y", spark.position.y - 18.0, 0.16)
+		spark_tween.parallel().tween_property(spark, "modulate:a", 0.0, 0.16)
+		spark_tween.tween_callback(spark.queue_free)
 	var tween := create_tween()
 	tween.tween_property(slash, "modulate:a", 0.0, 0.18)
 	tween.parallel().tween_property(slash, "scale", Vector2(1.25 * facing, 1.25), 0.18)
