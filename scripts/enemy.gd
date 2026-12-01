@@ -82,11 +82,28 @@ func _perform_attack() -> void:
 	if is_instance_valid(self) and not dead and hit_stun_timer <= 0.0:
 		body_visual.modulate = Color.WHITE
 
+func _spawn_damage_number(amount: int) -> void:
+	var label := Label.new()
+	label.text = str(amount)
+	label.position = Vector2(-8, -70)
+	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_color_override("font_color", Color(1.0, 0.82, 0.35, 1.0))
+	label.add_theme_color_override("font_shadow_color", Color(0.08, 0.04, 0.08, 1.0))
+	label.add_theme_constant_override("shadow_offset_x", 2)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	label.z_index = 10
+	add_child(label)
+	var tween := create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 42.0, 0.42)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.42)
+	tween.tween_callback(label.queue_free)
+
 func take_hit(damage: int, knockback: Vector2) -> void:
 	if dead:
 		return
 	health = maxi(0, health - damage)
 	health_bar.value = health
+	_spawn_damage_number(damage)
 	velocity = knockback
 	hit_stun_timer = 0.18
 	body_visual.modulate = Color(1.0, 0.42, 0.32, 1.0)
